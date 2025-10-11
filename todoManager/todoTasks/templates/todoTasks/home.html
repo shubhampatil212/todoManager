@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block start  %}
+
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">Sr. NO</th>
+      <th scope="col">Tasks</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for task in tasks %}
+    <tr>
+      <th scope="row">{{forloop.counter}}</th>
+      <td>{{ task.taskName }}</td>
+      <td>{{ task.is_completed }}</td>
+    </tr>
+    {% endfor %}
+    
+  </tbody>
+</table>
+
+<form action="{% url "create" %}" method="POST">
+    {% csrf_token %}
+    <label for="taskName">Task Name</label>
+    <input type="text" id="taskName" name="taskName"><br><br>
+
+    <label for="is_completed">Is Completed?</label>
+    <input type="checkbox" checked id="is_completed" name="is_completed"><br><br>
+
+
+
+    <button type="submit">Send to Backend</button>
+  </form>
+
+{% if messages %}
+  {% for msg in messages %}
+    <p style="color: {% if msg.tags == 'error' %}red{% else %}green{% endif %};">
+      {{ msg }}
+    </p>
+  {% endfor %}
+{% endif %}
+
+
+{% endblock  %}
