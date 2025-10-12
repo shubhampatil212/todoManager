@@ -5,7 +5,7 @@ class todoTasks(models.Model):
     is_completed = models.BooleanField(default=False)
     
     def __str__(self):
-        return f"{self.taskName} - {self.is_completed}"
+        return f"{self.id} - {self.taskName} - {self.is_completed}"
     
     class Meta:
         verbose_name = "Todo Task"

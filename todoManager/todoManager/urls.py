@@ -21,5 +21,6 @@ from django.urls import include
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('todoTasks/', include('todoTasks.urls')),
+    path('', include('todoTasks.urls')),
     path("__reload__/", include("django_browser_reload.urls")),
 ]

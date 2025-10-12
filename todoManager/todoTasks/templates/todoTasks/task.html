@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block start %}
+
+<form action="{% url "update" task.id %}" method="POST">
+    {% csrf_token %}
+    <label for="taskName">Task Name</label>
+    <input type="text" id="taskName" name="taskName" value="{{task.taskName}}"><br><br>
+    {% comment %} <input type="text" id="taskName" name="taskName" value="{{form.instance.taskName}}"><br><br> {% endcomment %}
+
+    <label for="is_completed">Is Completed?</label>
+    <input type="checkbox" {% if task.is_completed %}checked{% endif %} id="is_completed" name="is_completed"><br><br>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="{% url 'home' %}" class="btn btn-secondary">Cancel</a>
+  </form>
+
+{% if messages %}
+    {% for msg in messages  %}
+        {{msg}}
+    {% endfor %}
+{% endif %}
+
+{% endblock start %}
